@@ -1,3 +1,13 @@
-class Kelvin(private var _currentTemp : Double) : Temperature(_currentTemp) {
+class Kelvin (value: Double): Temperature() {
+    init {
+        setValue(value)
+    }
 
+    override fun getValue():Double {
+        return kelvin
+    }
+
+    override fun setValue(value:Double){
+        kelvin = value
+    }
 }

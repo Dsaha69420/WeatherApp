@@ -1,10 +1,14 @@
-class Fahrenheit(private var _currentTemp: Double) : Temperature(_currentTemp)  {
+class Fahrenheit(value: Double) : Temperature() {
 
-    override fun setCurrentTemperature(temp : Double){
-      _currentTemp = (temp - 273.15) * 1.8 + 32
+    init {
+        setValue(value)
     }
 
-    override fun getTemp() : Double{
-        return (_currentTemp - 273.15) * 1.8 + 32
+    override fun getValue(): Double {
+        return getInFahrenheit()
+    }
+
+    override fun setValue(value: Double) {
+        kelvin = (value - 32) * 5 / 9 + 273.15
     }
 }

@@ -1,11 +1,14 @@
-class Celsius(private var _currentTemp : Double) : Temperature (_currentTemp) {
+class Celsius(value: Double) : Temperature() {
 
-    override fun setCurrentTemperature(temp : Double){
-        _currentTemp = temp - 273.15
+    init {
+        setValue(value)
     }
 
-    override fun getTemp() : Double{
-        return (_currentTemp - 273.15)
+    override fun getValue(): Double {
+        return getInCelsius()
     }
 
+    override fun setValue(value: Double) {
+        kelvin = value + 273.15
+    }
 }
