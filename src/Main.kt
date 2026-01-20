@@ -1,4 +1,6 @@
 fun main() {
-    val temp = Temperature(26.0);
-    println("Current temperature in Celsius is:  ${temp.getTempInCelsius()}")
+    val temp: Temperature = Celsius(26.0);
+    val format  = String.format("%.2f", temp.getTemp())
+
+    println("Current temperature in Celsius is:  ${format}")
 }
